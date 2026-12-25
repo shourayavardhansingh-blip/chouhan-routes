@@ -1,0 +1,1183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": "Chouhan Travels",
+  "version": "1.0.0",
+  "last_updated": "2026-11-03T10:05:00+05:30",
+  "description": "Directed Acyclic Graph (DAG) for building the Chouhan Travels luxury tour operator website.",
+  "serviceable_footprint": "Delhi, Agra, Jaipur, and All of Rajasthan",
+  "tech_stack": {
+    "framework": "Next.js 14/15 (App Router, TypeScript strict)",
+    "styling": "Tailwind CSS + shadcn/ui",
+    "motion": "Framer Motion (respecting prefers-reduced-motion)",
+    "database_orm": "PostgreSQL + Prisma ORM (SQLite fallback for demo/tests)",
+    "cms": "Payload / Headless CMS",
+    "payments": "Stripe (Multi-currency: USD, EUR, GBP, INR)",
+    "email": "Resend",
+    "i18n": "next-intl (en-US, en-GB, fr, de, es, it)",
+    "maps": "Mapbox GL / React Map GL",
+    "testing": "Playwright + Vitest",
+    "ci_audit": "Lighthouse CI"
+  },
+  "nodes": [
+    {
+      "id": "N01",
+      "layer": "Layer 0: Foundation",
+      "title": "Repo scaffold, TypeScript strict, ESLint, Prettier, Husky, env handling",
+      "description": "Initialize Next.js App Router repository with strict TypeScript, ESLint, Prettier, Husky pre-commit hooks, and environment variable validation using Zod.",
+      "inputs": [
+        "/docs/research/design-brief.md"
+      ],
+      "outputs": [
+        "package.json",
+        "tsconfig.json",
+        ".eslintrc.json",
+        ".env.example",
+        "src/env.mjs"
+      ],
+      "depends_on": [],
+      "owner_agent": "DevOps-Agent",
+      "acceptance_criteria": [
+        "Strict TypeScript compilation passes with zero errors (noImplicitAny, strictNullChecks)",
+        "ESLint and Prettier enforce consistent formatting via lint-staged and Husky",
+        "Zod schema validates all required public and server environment variables at build time",
+        "Directory structure follows standard Next.js App Router conventions"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N02",
+      "layer": "Layer 0: Foundation",
+      "title": "Design tokens from design-brief.md as Tailwind theme",
+      "description": "Implement design tokens from design-brief.md into Tailwind CSS config, CSS custom properties, color palette (Haveli Sandstone, Royal Indigo, Thar Dune Gold, Jaipur Terracotta, Ranthambore Sage), typography scales, spacing, radii, and shadow tokens.",
+      "inputs": [
+        "N01",
+        "/docs/research/design-brief.md"
+      ],
+      "outputs": [
+        "tailwind.config.ts",
+        "src/styles/globals.css",
+        "src/styles/tokens.ts"
+      ],
+      "depends_on": [
+        "N01"
+      ],
+      "owner_agent": "DesignSystem-Agent",
+      "acceptance_criteria": [
+        "Tailwind config exports all custom brand colors with exact hex values",
+        "Font families Cormorant Garamond and Plus Jakarta Sans are mapped with fallback stacks",
+        "Typography scale and line-heights match design-brief.md exactly",
+        "WCAG AA color contrast passes for all text-on-surface pairings"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N03",
+      "layer": "Layer 0: Foundation",
+      "title": "Content model and CMS schema",
+      "description": "Define TypeScript interfaces, Zod schemas, and CMS collection schemas for Destination, Tour, ItineraryDay, Hotel, Experience/Theme, Departure/Availability, Price, Booking, Payment, Enquiry/Lead, Customer, Review, Testimonial, BlogPost, TeamMember, FAQ, Award/Press, Policy.",
+      "inputs": [
+        "N01",
+        "/docs/research/design-brief.md",
+        "/docs/research/destination-coverage.md"
+      ],
+      "outputs": [
+        "src/types/content.ts",
+        "src/schemas/content.zod.ts",
+        "src/cms/collections/"
+      ],
+      "depends_on": [
+        "N01"
+      ],
+      "owner_agent": "DataModel-Agent",
+      "acceptance_criteria": [
+        "All 18 core entities defined with strict type safety and relational linkages",
+        "Regions strictly restricted to Golden Triangle and Rajasthan's 5 designated sub-regions",
+        "Validation enforces currencies (USD, EUR, GBP, INR) and duration constraints"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N04",
+      "layer": "Layer 0: Foundation",
+      "title": "Database schema and seed data",
+      "description": "Prisma schema migrations and seed scripts populating at least 20 Golden Triangle & Rajasthan destination records across the 5 regions, 20 curated tours (including Golden Triangle 6D/5N, Royal Rajasthan 10D, Grand Circuit 15D, Jaipur-Udaipur Honeymoon 7D), 10 luxury palace & tent hotels, 15 testimonials, and 8 editorial blog guides.",
+      "inputs": [
+        "N01",
+        "N03",
+        "/docs/research/destination-coverage.md"
+      ],
+      "outputs": [
+        "prisma/schema.prisma",
+        "prisma/seed.ts",
+        "prisma/migrations/"
+      ],
+      "depends_on": [
+        "N01",
+        "N03"
+      ],
+      "owner_agent": "DataModel-Agent",
+      "acceptance_criteria": [
+        "Prisma migration executes cleanly on PostgreSQL and SQLite",
+        "Seed script inserts >= 20 destinations, >= 20 tours, >= 10 hotels, >= 15 reviews, >= 8 blogs",
+        "Zero data points or coordinates fall outside Delhi, Agra, and Rajasthan footprint",
+        "Foreign key integrity verified across Tour -> ItineraryDay -> Hotel relations"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N05",
+      "layer": "Layer 1: Core UI",
+      "title": "Layout shell: header with mega-menu, footer, sticky enquiry CTA, mobile nav",
+      "description": "Build high-performance global layout components: responsive navigation with full-width editorial mega-menu (destinations by region, curated themes), mobile drawer with tactile gestures, sticky bottom enquiry bar on mobile, and authoritative luxury footer with trust seals and currency toggle. Serialized after N06 to consume verified component primitives.",
+      "inputs": [
+        "N01",
+        "N02"
+      ],
+      "outputs": [
+        "src/components/layout/Header.tsx",
+        "src/components/layout/MegaMenu.tsx",
+        "src/components/layout/Footer.tsx",
+        "src/components/layout/MobileNav.tsx",
+        "src/components/layout/StickyEnquiryBar.tsx"
+      ],
+      "depends_on": [
+        "N01",
+        "N02",
+        "N06"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Mega-menu opens with smooth transition, keyboard accessible (Esc closes, Tab navigable)",
+        "Sticky enquiry CTA appears after scrolling past hero and docks unobtrusively",
+        "Mobile navigation drawer operates at 60fps with zero layout shift",
+        "Footer showcases trust badges (Ministry of Tourism, IATO, ASTA) and multi-currency selector"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N06",
+      "layer": "Layer 1: Core UI",
+      "title": "Component library: buttons, cards, galleries, accordions, sliders, forms, modals, breadcrumbs, badges",
+      "description": "Construct shadcn/ui-based accessible design system component primitives styled according to design tokens: TourCard, DestinationCard, HotelCard, PriceBadge, TrustBadge, LightboxGallery, ItineraryAccordion, FilterSlider, Modal, and Breadcrumbs. Serialized after N02 to prevent race conditions on shared design tokens.",
+      "inputs": [
+        "N01",
+        "N02"
+      ],
+      "outputs": [
+        "src/components/ui/Button.tsx",
+        "src/components/ui/TourCard.tsx",
+        "src/components/ui/DestinationCard.tsx",
+        "src/components/ui/HotelCard.tsx",
+        "src/components/ui/Accordion.tsx",
+        "src/components/ui/Badge.tsx",
+        "src/components/ui/Modal.tsx",
+        "src/components/ui/Breadcrumbs.tsx"
+      ],
+      "depends_on": [
+        "N01",
+        "N02"
+      ],
+      "owner_agent": "DesignSystem-Agent",
+      "acceptance_criteria": [
+        "Components built with Radix UI primitives ensuring full WAI-ARIA compliance",
+        "TourCard displays 'From' price, duration badge, pacing indicator, and luxury inclusions",
+        "All interactive elements have defined hover, focus-visible, and active states",
+        "Responsive across 375px, 768px, 1280px, and 1920px viewports"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N07",
+      "layer": "Layer 1: Core UI",
+      "title": "Motion system: scroll reveals, parallax hero, page transitions (respect prefers-reduced-motion)",
+      "description": "Configure Framer Motion presets implementing the luxury unhurried motion philosophy: subtle scroll reveal fades, gentle parallax depth on hero media, smooth page transitions, and strict prefers-reduced-motion detection hook. Serialized after N05 to attach motion primitives to layout shell.",
+      "inputs": [
+        "N01",
+        "N02"
+      ],
+      "outputs": [
+        "src/components/motion/MotionWrapper.tsx",
+        "src/components/motion/ParallaxHero.tsx",
+        "src/hooks/useReducedMotion.ts",
+        "src/lib/animations.ts"
+      ],
+      "depends_on": [
+        "N01",
+        "N02",
+        "N06",
+        "N05"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Easing curve cubic-bezier(0.16, 1, 0.3, 1) applied consistently across reveal animations",
+        "When prefers-reduced-motion is active, all animated transitions immediately resolve to static state",
+        "Zero layout shifts (CLS < 0.05) introduced by motion components",
+        "Framer motion bundles dynamically loaded to prevent initial payload bloat"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N08",
+      "layer": "Layer 2: Pages and features",
+      "title": "Homepage",
+      "description": "Assemble flagship homepage featuring ambient video/photo hero with serene royal headline, specialist direct CTA, featured Golden Triangle & Rajasthan tours carousel, interactive regional map preview, signature palace & tent stays, guest reviews, and press credentials. Gate checkpoint CP1: After N08 completes, pause and present desktop/mobile screenshots for user review before other pages.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "/docs/research/design-brief.md"
+      ],
+      "outputs": [
+        "src/app/(site)/page.tsx",
+        "src/components/home/HeroSection.tsx",
+        "src/components/home/FeaturedTours.tsx",
+        "src/components/home/TrustBar.tsx",
+        "src/components/home/WhyChouhan.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Editorial hero treatment with high-resolution video/poster fallback and primary CTA",
+        "Featured tours display real seed data with dynamic pricing and duration badges",
+        "Zero generic tourism clichés in copy; quiet luxury editorial tone throughout",
+        "Lighthouse performance on mobile >= 90"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N09",
+      "layer": "Layer 2: Pages and features",
+      "title": "Destinations index and destination detail pages",
+      "description": "Construct Destinations landing page, 'Golden Triangle' hub, 'Rajasthan' regional hub (Pink City & Shekhawati, Lakes & Mewar, Marwar & Thar Desert, Wildlife & Hill, Sacred & Central), and individual detail pages for all 20+ cities with highlights, best season, stays, and nearby add-ons.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "/docs/research/destination-coverage.md"
+      ],
+      "outputs": [
+        "src/app/(site)/destinations/page.tsx",
+        "src/app/(site)/destinations/golden-triangle/page.tsx",
+        "src/app/(site)/destinations/rajasthan/page.tsx",
+        "src/app/(site)/destinations/[slug]/page.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "All destinations strictly restricted to Golden Triangle and Rajasthan footprint",
+        "Regional grouping accurately reflects the 5 defined zones",
+        "Detail pages include interactive map pin, signature palace stays, and linked tours",
+        "Proper semantic breadcrumb navigation and Open Graph tags implemented"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N10",
+      "layer": "Layer 2: Pages and features",
+      "title": "Tours index with search, filters and sort",
+      "description": "Build high-speed filterable Tours directory: faceted search by region, duration (5-7D, 8-10D, 11-14D, 15D+), travel theme (Heritage, Wildlife, Honeymoon, Desert, Wellness), month/season, and budget tier; sort by price and duration.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/tours/page.tsx",
+        "src/components/tours/TourFilters.tsx",
+        "src/components/tours/TourGrid.tsx",
+        "src/components/tours/ActiveFilterPills.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "URL query parameters reflect filter state for shareability and deep-linking",
+        "Client-side instant filtering with zero full-page reloads",
+        "Empty state gracefully suggests curated custom bespoke trip planning",
+        "Responsive filter drawer on mobile viewports with sticky results counter"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N10b",
+      "layer": "Layer 2: Pages and features",
+      "title": "Interactive Golden Triangle and Rajasthan map plus route-builder helper",
+      "description": "Develop full-featured interactive Mapbox vector map of Delhi, Agra, and all Rajasthan destinations with region filters; plus the route-builder helper: visitor picks destinations, system computes optimal sequence, realistic luxury chauffeur driving hours/transfer times, recommended nights, and generates a pre-filled enquiry.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "/docs/research/feature-gap-opportunities.md"
+      ],
+      "outputs": [
+        "src/app/(site)/tours/route-builder/page.tsx",
+        "src/components/map/InteractiveRajasthanMap.tsx",
+        "src/components/map/RouteBuilderHelper.tsx",
+        "src/lib/routeCalculations.ts"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Map renders pins for all destinations with region filter toggles",
+        "Selecting 2 or more cities automatically sequences route and displays realistic driving times",
+        "Transit card highlights vehicle comfort features (chilled bottled water, Wi-Fi, breaks)",
+        "'Turn this into an Enquiry' seamlessly forwards configured route to bespoke planner"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N11",
+      "layer": "Layer 2: Pages and features",
+      "title": "Tour detail page: gallery, day-by-day itinerary, interactive map, hotels, inclusions, pricing, PDF",
+      "description": "Create the signature tour itinerary page: hero gallery with lightbox, overview with pacing & physical effort badges, interactive route map, day-by-day expandable timeline, partnered palace/camp accommodations with room tiers, transparent inclusions/exclusions checklist, FAQ accordion, sticky booking/enquiry card with currency switcher, and server-side PDF itinerary generator. Gate checkpoint CP2: Built as the tour detail template; pause for user approval before remaining page nodes.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N10b"
+      ],
+      "outputs": [
+        "src/app/(site)/tours/[slug]/page.tsx",
+        "src/components/tours/DayByDayTimeline.tsx",
+        "src/components/tours/StickyBookingCard.tsx",
+        "src/components/tours/InclusionsExclusions.tsx",
+        "src/app/api/tours/[slug]/pdf/route.ts"
+      ],
+      "depends_on": [
+        "N04",
+        "N08",
+        "N10b"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Day-by-day timeline clearly marks transit times, morning/afternoon pacing, and night stops",
+        "Inclusions explicitly guarantee VIP arrival meet, sealed glass mineral water, and vetted guides",
+        "Sticky booking card updates dynamically when switching between USD, EUR, GBP, and INR",
+        "PDF generator creates clean, beautifully styled printable 12-page lookbook"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N12",
+      "layer": "Layer 2: Pages and features",
+      "title": "Bespoke trip planner (multi-step enquiry form)",
+      "description": "Build conversational 4-step bespoke journey configurator: travel party composition, passions/interests (Royal Palaces, Tigers, Desert, Textiles, Culinary), dates & duration slider, accommodation tier preference (Grand Palaces, Royal Havelis, Luxury Camps), and contact info with timezone & callback preferences.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/bespoke-planner/page.tsx",
+        "src/components/planner/PlannerWizard.tsx",
+        "src/components/planner/StepInterests.tsx",
+        "src/components/planner/StepDates.tsx",
+        "src/app/api/enquiries/route.ts"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Wizard advances smoothly with step indicators and back button without losing state",
+        "Zod validation validates email, phone, and optional WhatsApp toggle",
+        "Submitting creates Enquiry record in database and triggers Resend confirmation email",
+        "Auto-detects client timezone for preferred call scheduling (EST, PST, GMT, CET)"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N13",
+      "layer": "Layer 2: Pages and features",
+      "title": "Payment provider interface (Stripe adapter + Razorpay stub adapter, test mode only)",
+      "description": "Develop payment provider interface abstraction (IPaymentProvider) with Stripe adapter and Razorpay stub adapter. Strict test mode only with zero hardcoded keys.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N11"
+      ],
+      "outputs": [
+        "src/app/(site)/tours/[slug]/book/page.tsx",
+        "src/components/booking/BookingCalendar.tsx",
+        "src/components/booking/StripeCheckoutForm.tsx",
+        "src/app/api/checkout/stripe/route.ts",
+        "src/app/api/webhooks/stripe/route.ts"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N11"
+      ],
+      "owner_agent": "Platform-Agent",
+      "acceptance_criteria": [
+        "Stripe integration supports card, Apple Pay, Google Pay in USD, EUR, GBP, and INR",
+        "Webhook reliably updates Booking and Payment records upon charge success",
+        "Client receives branded email confirmation with booking reference and travel voucher",
+        "Strict SSL and PCI DSS compliance with zero raw card data touching application server"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N14",
+      "layer": "Layer 2: Pages and features",
+      "title": "Experiences and themes pages across Golden Triangle & Rajasthan",
+      "description": "Create dedicated editorial theme hubs strictly within the footprint: Royal Palaces and Forts, Wildlife (Ranthambore tigers, Jawai leopards, Bharatpur birds), Desert Camps & Camel Safaris (Jaisalmer, Bikaner), Wellness & Ayurveda, Culinary & Royal Banquets, Heritage Trains, Honeymoons & Weddings, Crafts & Textiles (Bagru block print, blue pottery), Festivals (Pushkar, JLF, Holi, Diwali), and Sacred Heritage.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "/docs/research/design-brief.md"
+      ],
+      "outputs": [
+        "src/app/(site)/experiences/page.tsx",
+        "src/app/(site)/experiences/[theme-slug]/page.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Each theme features narrative storytelling, high-resolution photography, and linked tours",
+        "Strictly limited to Golden Triangle and Rajasthan locations",
+        "Privileged access callouts prominently featured (private curator access, royal court high tea)"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N15",
+      "layer": "Layer 2: Pages and features",
+      "title": "Hotels and stays pages",
+      "description": "Construct curated directory of Rajasthan & Golden Triangle accommodations: Grand Palaces (Oberoi Amarvilas/Rajvilas/Udaivilas, Taj Lake Palace, Rambagh Palace, Umaid Bhawan), Luxury Wilderness Tents (Aman-i-Khas, SUJÁN Jawai/Sher Bagh), Converted Forts (Six Senses Fort Barwara), and Historic Havelis (Samode, Shahpura Bagh).",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/stays/page.tsx",
+        "src/app/(site)/stays/[slug]/page.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Property profiles detail exact heritage history, suite specifications, and dining options",
+        "Filterable by style (Grand Palace, Wilderness Camp, Heritage Haveli) and destination",
+        "Explicitly states partnered status and VIP guest privileges (complimentary upgrade, late checkout)"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N16",
+      "layer": "Layer 2: Pages and features",
+      "title": "Reviews and testimonials with verified-traveller badges, press mentions, awards",
+      "description": "Develop high-credibility Social Proof hub: client reviews filterable by traveler type (Couples, Family, Solo), verified traveler badges with home country/city (e.g., 'San Francisco, CA', 'London, UK'), published press coverage (Condé Nast, Travel + Leisure), and accreditation badges (IATO, Ministry of Tourism, ASTA).",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/reviews/page.tsx",
+        "src/components/reviews/ReviewCard.tsx",
+        "src/components/reviews/PressMentions.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Reviews showcase verified traveller status, trip taken, and authentic commentary",
+        "Displays 4.9/5 star aggregate rating with schema.org AggregateRating markup",
+        "Accreditation logos displayed with clear descriptive tooltips"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N17",
+      "layer": "Layer 2: Pages and features",
+      "title": "Journal/blog and travel guides",
+      "description": "Build editorial Journal and definitive travel guide hub: India e-Visa walkthrough, Health & Drinking Water Protocol, What to Pack for Rajasthan, Tipping & Etiquette Guide, Weather & Monsoon Timing, and Festival Guides (Pushkar, Holi, Diwali).",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "/docs/research/feature-gap-opportunities.md"
+      ],
+      "outputs": [
+        "src/app/(site)/planning-guide/page.tsx",
+        "src/app/(site)/planning-guide/[slug]/page.tsx",
+        "src/components/blog/ArticleLayout.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Articles format cleanly with table of contents, reading time, author specialist bio, and inline itinerary embeds",
+        "Tipping calculator widget embedded directly in tipping guide",
+        "Medical and hygiene protocols addressed with medical doctor citations"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N18",
+      "layer": "Layer 2: Pages and features",
+      "title": "About, team, responsible travel and sustainability",
+      "description": "Develop company heritage narrative page: the story of Chouhan Travels, team of Rajasthan travel designers with profiles and personal itineraries, and sustainability commitments (local community empowerment, water conservation, Rabari shepherd partnerships).",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/about/page.tsx",
+        "src/app/(site)/about/team/page.tsx",
+        "src/app/(site)/about/sustainability/page.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Authoritative storytelling highlighting decades of royal Rajasthan connections",
+        "Travel designer cards provide direct contact and scheduling buttons",
+        "Conservation metrics documented clearly without greenwashing"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N19",
+      "layer": "Layer 2: Pages and features",
+      "title": "Contact page, WhatsApp click-to-chat, live chat widget, callback request with timezone-aware scheduling",
+      "description": "Create high-touch contact center: direct WhatsApp click-to-chat with pre-filled message, live concierge chat trigger, toll-free US/UK phone numbers, and interactive callback scheduler mapping to US Eastern, Pacific, UK, and European business hours.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/contact/page.tsx",
+        "src/components/contact/CallbackScheduler.tsx",
+        "src/components/contact/WhatsAppButton.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Timezone selector defaults to browser local timezone and offers convenient timeslots",
+        "WhatsApp integration generates clean URL targeting official company WhatsApp Business number",
+        "Form submission triggers internal Slack/email lead notification and auto-reply"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N20",
+      "layer": "Layer 2: Pages and features",
+      "title": "Customer account area: wishlist, saved trips, bookings, documents, shareable trip proposals",
+      "description": "Build authenticated guest dashboard using NextAuth/Supabase: saved wishlist tours, customized proposals sent by travel designers, active bookings, downloadable flight/hotel vouchers, and shareable proposal link.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N13"
+      ],
+      "outputs": [
+        "src/app/(auth)/account/page.tsx",
+        "src/app/(auth)/account/wishlist/page.tsx",
+        "src/app/(auth)/account/bookings/page.tsx",
+        "src/app/(auth)/proposals/[token]/page.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N13"
+      ],
+      "owner_agent": "Platform-Agent",
+      "acceptance_criteria": [
+        "Secure magic link or passwordless email authentication",
+        "Guests can save/unsave trips with persistent client/server sync",
+        "Proposals accessible via encrypted token for easy sharing between traveling couples"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N21",
+      "layer": "Layer 2: Pages and features",
+      "title": "Corporate, MICE, groups and weddings enquiry pages",
+      "description": "Design landing pages for high-ticket bespoke events: Royal Palace Weddings in Udaipur/Jaipur, Corporate Leadership Retreats in converted forts, and Private Family Charters across Rajasthan.",
+      "inputs": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "outputs": [
+        "src/app/(site)/weddings-and-celebrations/page.tsx",
+        "src/app/(site)/corporate-and-mice/page.tsx"
+      ],
+      "depends_on": [
+        "N04",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "owner_agent": "Frontend-Agent",
+      "acceptance_criteria": [
+        "Showcases grand palace venues (Jagmandir, Rambagh, Umaid Bhawan) with capacity guides",
+        "Specialized group RFP form capturing guest counts, banquet requirements, and dates"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N22",
+      "layer": "Layer 2: Pages and features",
+      "title": "Legal and policy pages: terms, privacy, cookies, cancellation and refund policy, travel insurance info",
+      "description": "Author exhaustive, plain-English legal documents covering booking terms, transparent cancellation and refund schedules, GDPR/DPDP privacy disclosures, cookie notice, and travel insurance guidelines.",
+      "inputs": [
+        "N05",
+        "N06"
+      ],
+      "outputs": [
+        "src/app/(legal)/terms/page.tsx",
+        "src/app/(legal)/privacy/page.tsx",
+        "src/app/(legal)/cancellation-policy/page.tsx",
+        "src/app/(legal)/travel-insurance/page.tsx"
+      ],
+      "depends_on": [
+        "N05",
+        "N06"
+      ],
+      "owner_agent": "Legal-Agent",
+      "acceptance_criteria": [
+        "Cancellation policy articulates clear tier timelines (e.g. 60+ days, 30-59 days, <30 days)",
+        "Compliant with GDPR, CCPA, and India Digital Personal Data Protection (DPDP) Act 2023",
+        "Provides clear travel insurance recommendations for medical evacuation and trip cancellation"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N23",
+      "layer": "Layer 3: Platform",
+      "title": "Admin and CMS workflows: manage tours, pricing, availability, hotels, blogs, enquiries",
+      "description": "Implement administrative dashboard: CRUD management for Tours, seasonal departure pricing per currency, hotel inventory, blog publishing, and lead status tracking.",
+      "inputs": [
+        "N04",
+        "N08",
+        "N09",
+        "N10",
+        "N11"
+      ],
+      "outputs": [
+        "src/app/admin/tours/page.tsx",
+        "src/app/admin/pricing/page.tsx",
+        "src/app/admin/enquiries/page.tsx",
+        "src/middleware/adminAuth.ts"
+      ],
+      "depends_on": [
+        "N04",
+        "N08",
+        "N09",
+        "N10",
+        "N11"
+      ],
+      "owner_agent": "Platform-Agent",
+      "acceptance_criteria": [
+        "Protected by role-based access control (Admin, Travel Designer)",
+        "Admins can adjust seasonal pricing across USD, EUR, GBP, and INR in real-time",
+        "Publishing workflow supports Draft, Scheduled, and Published statuses"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N24",
+      "layer": "Layer 3: Platform",
+      "title": "CRM-lite: enquiry pipeline, email templates, automated follow-ups",
+      "description": "Construct lightweight lead pipeline: Kanban board tracking leads through stages (New, Contacted, Proposal Sent, Booked, Lost), automated follow-up email sequences via Resend, and internal note taking.",
+      "inputs": [
+        "N12",
+        "N19",
+        "N21"
+      ],
+      "outputs": [
+        "src/app/admin/crm/page.tsx",
+        "src/lib/email/templates/EnquiryReceived.tsx",
+        "src/lib/email/templates/FollowUpProposal.tsx",
+        "src/app/api/admin/crm/route.ts"
+      ],
+      "depends_on": [
+        "N12",
+        "N19",
+        "N21"
+      ],
+      "owner_agent": "Platform-Agent",
+      "acceptance_criteria": [
+        "Drag-and-drop or 1-click status transitions on lead kanban board",
+        "Automated personalized email dispatched within 2 minutes of enquiry receipt",
+        "Travel designers can log call notes and attach customized PDF proposals"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N25",
+      "layer": "Layer 3: Platform",
+      "title": "i18n: English (US/UK), French, German, Spanish, Italian (structure ready, English complete)",
+      "description": "Integrate next-intl internationalization framework: configure URL routing (`/[locale]/...`), translation dictionary keys, language switcher component, and complete English (US & UK) dictionaries with scaffolding for French, German, Spanish, and Italian.",
+      "inputs": [
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "outputs": [
+        "src/i18n/request.ts",
+        "src/messages/en-US.json",
+        "src/messages/en-GB.json",
+        "src/messages/fr.json",
+        "src/messages/de.json",
+        "src/components/layout/LanguageSwitcher.tsx"
+      ],
+      "depends_on": [
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "owner_agent": "Platform-Agent",
+      "acceptance_criteria": [
+        "Language switch preserves current page pathname and filter query params",
+        "Hreflang tags correctly output in HTML head for each supported locale",
+        "English dictionaries 100% complete; secondary languages gracefully fall back to English"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N26",
+      "layer": "Layer 3: Platform",
+      "title": "SEO: metadata, Open Graph, sitemap, robots, hreflang, schema.org",
+      "description": "Comprehensive SEO optimization: dynamic metadata and Open Graph generation, XML sitemap, robots.txt, and complete schema.org structured data (TouristTrip, TravelAgency with areaServed set strictly to Delhi, Agra, Jaipur, Rajasthan, Review, FAQPage, BreadcrumbList); high-intent landing page metadata.",
+      "inputs": [
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N14",
+        "N15",
+        "N17"
+      ],
+      "outputs": [
+        "src/app/sitemap.ts",
+        "src/app/robots.ts",
+        "src/lib/seo/schemaOrg.ts",
+        "src/lib/seo/metadata.ts"
+      ],
+      "depends_on": [
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N14",
+        "N15",
+        "N17"
+      ],
+      "owner_agent": "SEO-Agent",
+      "acceptance_criteria": [
+        "Google Rich Results test validates TouristTrip and TravelAgency schema with 0 errors",
+        "areaServed explicitly restricted to Delhi, Agra, Jaipur, and Rajasthan regions",
+        "Dynamic XML sitemap generates valid URLs for all destinations, tours, and blogs",
+        "Target keywords verified: 'luxury Golden Triangle tour', 'private Rajasthan tour', 'Udaipur luxury travel'"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N27",
+      "layer": "Layer 3: Platform",
+      "title": "Analytics and consent: GA4, Meta pixel (consent-gated), GDPR/CCPA cookie banner",
+      "description": "Implement privacy-first analytics and consent management: GDPR/CCPA compliant banner, granular cookie consent state, Google Tag Manager / GA4 integration, and server-side conversion event tracking for enquiries and bookings.",
+      "inputs": [
+        "N05",
+        "N12",
+        "N13"
+      ],
+      "outputs": [
+        "src/components/analytics/CookieBanner.tsx",
+        "src/components/analytics/GoogleAnalytics.tsx",
+        "src/lib/analytics/events.ts"
+      ],
+      "depends_on": [
+        "N05",
+        "N12",
+        "N13"
+      ],
+      "owner_agent": "Platform-Agent",
+      "acceptance_criteria": [
+        "No marketing cookies or trackers fire before explicit user consent",
+        "Accept/Reject preferences persist in cookie with 12-month expiry",
+        "Custom GA4 events track: view_itinerary, route_builder_complete, enquiry_submit, booking_success"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N28",
+      "layer": "Layer 3: Platform",
+      "title": "Performance: image optimisation, video hero with poster fallback, font subsetting, lazy loading",
+      "description": "Execute deep performance tuning: Next/Image optimization using AVIF/WebP formats, responsive picture elements, video hero with lightweight poster fallback, local font subsetting for Cormorant Garamond and Plus Jakarta Sans, route prefetching, and asset caching headers.",
+      "inputs": [
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N13"
+      ],
+      "outputs": [
+        "next.config.mjs",
+        "src/components/ui/OptimizedImage.tsx",
+        "src/components/ui/OptimizedVideo.tsx"
+      ],
+      "depends_on": [
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N13"
+      ],
+      "owner_agent": "Performance-Agent",
+      "acceptance_criteria": [
+        "Total JavaScript payload under 180kB initial download",
+        "Cumulative Layout Shift (CLS) <= 0.02 across all pages",
+        "Largest Contentful Paint (LCP) under 1.8 seconds on 4G cellular emulation",
+        "Video hero pauses automatically when out of viewport to save battery/data"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N29",
+      "layer": "Layer 3: Platform",
+      "title": "Accessibility: WCAG 2.2 AA, keyboard navigation, focus states, alt text, contrast checks",
+      "description": "Perform accessibility engineering: full keyboard navigation across mega-menu, modals, and route-builder, visible focus rings styled with gold tokens, screen reader announcements for filter results, descriptive alt text for all photography, and automated axe-core scans.",
+      "inputs": [
+        "N05",
+        "N06",
+        "N08",
+        "N11",
+        "N12",
+        "N13"
+      ],
+      "outputs": [
+        "src/styles/accessibility.css",
+        "tests/a11y/axe.test.ts"
+      ],
+      "depends_on": [
+        "N05",
+        "N06",
+        "N08",
+        "N11",
+        "N12",
+        "N13"
+      ],
+      "owner_agent": "Accessibility-Agent",
+      "acceptance_criteria": [
+        "WCAG 2.2 AA compliance verified with axe-core across all key templates",
+        "All images have meaningful, descriptive alt text conveying context",
+        "Focus traps implemented correctly inside all modal dialogs",
+        "Color contrast strictly exceeds 4.5:1 for normal text and 3:1 for large display text"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N30",
+      "layer": "Layer 3: Platform",
+      "title": "Security: input validation, rate limiting, CSRF, spam protection (Turnstile), secure headers",
+      "description": "Fortify application security: Cloudflare Turnstile CAPTCHA on bespoke planner and contact forms, Upstash Redis / in-memory rate limiting on API routes, CSRF token validation, security headers (CSP, HSTS, X-Frame-Options), and strict secrets handling.",
+      "inputs": [
+        "N12",
+        "N13",
+        "N19",
+        "N23",
+        "N24"
+      ],
+      "outputs": [
+        "src/middleware/securityHeaders.ts",
+        "src/lib/security/rateLimit.ts",
+        "src/components/security/TurnstileWidget.tsx"
+      ],
+      "depends_on": [
+        "N12",
+        "N13",
+        "N19",
+        "N23",
+        "N24"
+      ],
+      "owner_agent": "Security-Agent",
+      "acceptance_criteria": [
+        "Turnstile bot challenge blocks automated form submission spam without annoying real guests",
+        "API rate limiting enforces max 10 enquiry submissions per IP per 10 minutes",
+        "SecurityHeaders middleware receives 'A+' rating on securityheaders.com check",
+        "All database inputs sanitized against SQL injection and XSS attacks"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N31",
+      "layer": "Layer 4: Verification",
+      "title": "Unit and integration tests",
+      "description": "Comprehensive test suite covering price calculation engines, currency conversions, route-builder distance calculations, Zod form validation, and database operations using Vitest and React Testing Library.",
+      "inputs": [
+        "N23",
+        "N24",
+        "N25",
+        "N26",
+        "N27",
+        "N28",
+        "N29",
+        "N30"
+      ],
+      "outputs": [
+        "tests/unit/pricing.test.ts",
+        "tests/unit/routeBuilder.test.ts",
+        "tests/integration/enquiry.test.ts",
+        "tests/integration/booking.test.ts"
+      ],
+      "depends_on": [
+        "N23",
+        "N24",
+        "N25",
+        "N26",
+        "N27",
+        "N28",
+        "N29",
+        "N30"
+      ],
+      "owner_agent": "QA-Agent",
+      "acceptance_criteria": [
+        "Unit test coverage > 85% on critical business logic (pricing, routing, validation)",
+        "Currency conversions match benchmark rates with zero floating-point rounding errors",
+        "All test runs pass in CI pipeline with zero warnings"
+      ],
+      "status": "done",
+      "retries": 0
+    },
+    {
+      "id": "N32",
+      "layer": "Layer 4: Verification",
+      "title": "Playwright end-to-end tests: enquiry flow, booking flow, filters, mobile viewport, i18n switch",
+      "description": "Automated browser end-to-end testing with Playwright: verify complete user journeys including Bespoke Planner submission, Tour filtering, Stripe test booking checkout, language switching, and mobile viewport interaction.",
+      "inputs": [
+        "N31"
+      ],
+      "outputs": [
+        "playwright.config.ts",
+        "tests/e2e/enquiryFlow.spec.ts",
+        "tests/e2e/bookingFlow.spec.ts",
+        "tests/e2e/filters.spec.ts",
+        "tests/e2e/mobileNav.spec.ts"
+      ],
+      "depends_on": [
+        "N31"
+      ],
+      "owner_agent": "QA-Agent",
+      "acceptance_criteria": [
+        "Full end-to-end enquiry flow passes in Chromium, Firefox, and WebKit",
+        "Stripe checkout mock payment completes and redirects to confirmation voucher",
+        "Mobile drawer nav and filter modal execute cleanly on 375px mobile viewport",
+        "Zero unhandled console errors or broken resource requests during navigation"
+      ],
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "id": "N33",
+      "layer": "Layer 4: Verification",
+      "title": "Lighthouse CI audit: Performance >= 90, Accessibility >= 95, Best Practices >= 95, SEO >= 95",
+      "description": "Execute automated Lighthouse CI audits across Homepage, Tour Directory, Tour Detail, Route Builder, and Bespoke Planner pages under mobile network throttling.",
+      "inputs": [
+        "N31"
+      ],
+      "outputs": [
+        "lighthouserc.json",
+        "reports/lighthouse-summary.json"
+      ],
+      "depends_on": [
+        "N31"
+      ],
+      "owner_agent": "Performance-Agent",
+      "acceptance_criteria": [
+        "Mobile Performance score >= 90 on all key templates",
+        "Accessibility score >= 95",
+        "Best Practices score >= 95",
+        "SEO score >= 95"
+      ],
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "id": "N34",
+      "layer": "Layer 4: Verification",
+      "title": "Visual QA via browser agent: screenshots at 375, 768, 1280, 1920 px",
+      "description": "Automated visual regression audit: capture full-page high-resolution screenshots at 375px (mobile), 768px (tablet), 1280px (laptop), and 1920px (ultrawide desktop) across all templates, verifying adherence to design-brief.md typography, spacing, and brand palette.",
+      "inputs": [
+        "N31",
+        "/docs/research/design-brief.md"
+      ],
+      "outputs": [
+        "tests/visual/screenshots/",
+        "reports/visual-qa-report.md"
+      ],
+      "depends_on": [
+        "N31"
+      ],
+      "owner_agent": "DesignSystem-Agent",
+      "acceptance_criteria": [
+        "Screenshots archived for all 4 viewports across Homepage, Tour Detail, Route Builder, and Planner",
+        "Zero horizontal overflow or text clipping on mobile (375px)",
+        "Visual hierarchy, palette harmony, and serif typography match design brief specifications"
+      ],
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "id": "N35",
+      "layer": "Layer 4: Verification",
+      "title": "Deployment to preview, smoke test, then production checklist",
+      "description": "Deploy to Vercel preview environment, execute smoke test checklist, verify environment variables, Stripe live keys, email delivery via Resend, custom domain SSL, DNS records, and produce final handoff report.",
+      "inputs": [
+        "N32",
+        "N33",
+        "N34"
+      ],
+      "outputs": [
+        "docs/deployment/preview-verification.md",
+        "docs/deployment/production-checklist.md"
+      ],
+      "depends_on": [
+        "N32",
+        "N33",
+        "N34"
+      ],
+      "owner_agent": "DevOps-Agent",
+      "acceptance_criteria": [
+        "Vercel preview deployment builds with 0 errors and passes SSL check",
+        "Live smoke test confirms database queries, Stripe webhook, and Resend email transmission",
+        "Production deployment checklist fully signed off"
+      ],
+      "status": "pending",
+      "retries": 0
+    }
+  ],
+  "orchestration_rules": {
+    "max_concurrent_nodes": 4,
+    "shared_file_serialization": "Nodes that touch shared files (layout, design tokens, component library, tailwind config) must be serialized.",
+    "checkpoints": [
+      {
+        "id": "CP1",
+        "trigger_after": [
+          "N02",
+          "N05",
+          "N06",
+          "N07",
+          "N08"
+        ],
+        "action": "STOP and present desktop and mobile screenshots of Homepage & Layout Shell for user review before building any other page."
+      },
+      {
+        "id": "CP2",
+        "trigger_after": [
+          "N11"
+        ],
+        "action": "STOP and present Tour Detail template for user review before proceeding with remaining page nodes."
+      }
+    ],
+    "payment_rule": "Payment provider interface abstraction with Stripe adapter and Razorpay stub adapter. Test mode only. Zero hardcoded keys.",
+    "claims_rule": "All service guarantees, water/hygiene claims, awards, reviews, and prices marked [PLACEHOLDER] in code and listed in /docs/claims-to-verify.md.",
+    "content_rule": "Placeholder imagery clearly labeled. No real hotel photography or logos copied. Strictly bounded within Golden Triangle and Rajasthan footprint.",
+    "quality_loop": "Plan, Build, Test, Critique (score criteria /10, up to 4 fix cycles), then record in graph and CHANGELOG.md."
+  }
+}

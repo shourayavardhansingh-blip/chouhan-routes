@@ -1,0 +1,8 @@
+.next
+node_modules
+dist
+build
+coverage
+*.min.js
+legacy-crm-app
+next-env.d.ts

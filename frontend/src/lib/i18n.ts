@@ -1,0 +1,67 @@
+export type SupportedLocale = "en" | "fr" | "de" | "es" | "it";
+
+export const LOCALES: { code: SupportedLocale; name: string; nativeName: string }[] = [
+  { code: "en", name: "English", nativeName: "English" },
+  { code: "fr", name: "French", nativeName: "Français" },
+  { code: "de", name: "German", nativeName: "Deutsch" },
+  { code: "es", name: "Spanish", nativeName: "Español" },
+  { code: "it", name: "Italian", nativeName: "Italiano" },
+];
+
+export const TRANSLATIONS: Record<SupportedLocale, Record<string, string>> = {
+  en: {
+    tagline: "Royal Host of Rajasthan & The Golden Triangle",
+    heroHeadline: "Where Princely Dynasties Meet Effortless Sanctuary",
+    planJourney: "Plan My Journey",
+    exploreCircuits: "Explore Curated Circuits",
+    whatsappDirect: "WhatsApp Direct",
+    allDestinations: "All Destinations",
+    curatedTours: "Curated Circuits",
+    livingPalaces: "Living Palaces & Sanctuaries",
+    verifiedReviews: "Verified Guest Reviews",
+  },
+  fr: {
+    tagline: "Hôte Royal du Rajasthan et du Triangle d'Or",
+    heroHeadline: "Où les Dynasties Princières Rencontrent la Sérénité Absolue",
+    planJourney: "Concevoir Mon Voyage",
+    exploreCircuits: "Explorer Nos Circuits",
+    whatsappDirect: "WhatsApp Direct",
+    allDestinations: "Toutes les Destinations",
+    curatedTours: "Circuits d'Exception",
+    livingPalaces: "Palais Vivants et Sanctuaires",
+    verifiedReviews: "Témoignages Vérifiés",
+  },
+  de: {
+    tagline: "Königlicher Gastgeber von Rajasthan & dem Goldenen Dreieck",
+    heroHeadline: "Wo Fürstliche Dynastien auf Mühelose Eleganz Treffen",
+    planJourney: "Reise Individuell Planen",
+    exploreCircuits: "Kuratierte Routen Entdecken",
+    whatsappDirect: "WhatsApp Direkt",
+    allDestinations: "Alle Reiseziele",
+    curatedTours: "Kuratierte Routen",
+    livingPalaces: "Lebendige Paläste & Refugien",
+    verifiedReviews: "Verifizierte Gästebewertungen",
+  },
+  es: {
+    tagline: "Anfitrión Real de Rajastán y el Triángulo de Oro",
+    heroHeadline: "Donde las Dinastías de Príncipes Encuentran Serenidad",
+    planJourney: "Diseñar Mi Viaje",
+    exploreCircuits: "Explorar Circuitos Exclusivos",
+    whatsappDirect: "WhatsApp Directo",
+    allDestinations: "Todos los Destinos",
+    curatedTours: "Circuitos Exclusivos",
+    livingPalaces: "Palacios Vivos y Santuarios",
+    verifiedReviews: "Reseñas Verificadas",
+  },
+  it: {
+    tagline: "Ospite Reale del Rajasthan e del Triangolo d'Oro",
+    heroHeadline: "Dove le Dinastie Principesche Incontrano il Rifugio Perfetto",
+    planJourney: "Pianifica il Tuo Viaggio",
+    exploreCircuits: "Esplora i Circuiti Curati",
+    whatsappDirect: "WhatsApp Diretto",
+    allDestinations: "Tutte le Destinazioni",
+    curatedTours: "Circuiti Selezionati",
+    livingPalaces: "Palazzi Viventi e Rifugi",
+    verifiedReviews: "Recensioni Verificate",
+  },
+};

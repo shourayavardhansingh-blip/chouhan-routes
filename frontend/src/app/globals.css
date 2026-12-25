@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-haveli: #f7f4ee;
+  --color-indigo: #141e28;
+  --color-gold: #c59b27;
+  --color-terracotta: #c26749;
+  --color-marble: #ffffff;
+  --color-jali: #e5e0d5;
+  --color-sage: #3d5a4c;
+  --color-crimson: #8e2829;
+  --color-charcoal: #5b6773;
+}
+
+::selection {
+  background-color: #c59b27;
+  color: #141e28;
+}
+
+body {
+  background-color: var(--color-haveli);
+  color: var(--color-indigo);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings default to editorial serif */
+h1,
+h2,
+h3,
+h4,
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
