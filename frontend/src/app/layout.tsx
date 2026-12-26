@@ -13,6 +13,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.chouhanroutes.in"),
   title: "Chouhan Travels | Luxury Rajasthan & Golden Triangle Tours",
   description:
     "Curated private luxury journeys across Delhi, Agra, Jaipur, and the palaces of Rajasthan for discerning American and European travelers.",
@@ -23,6 +24,31 @@ export const metadata: Metadata = {
     "Ranthambore tiger safari package",
     "Chouhan Travels",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Chouhan Travels | Luxury Rajasthan & Golden Triangle Tours",
+    description:
+      "Curated private luxury journeys across Delhi, Agra, Jaipur, and the palaces of Rajasthan for discerning American and European travelers.",
+    url: "https://www.chouhanroutes.in/",
+    siteName: "Chouhan Travels",
+    type: "website",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({

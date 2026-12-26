@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { DESTINATIONS, TOURS, BLOG_POSTS } from "@/data/seedData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://chouhantravels.com";
+  const baseUrl = "https://www.chouhanroutes.in";
 
   // Static core routes
   const staticRoutes: MetadataRoute.Sitemap = [

@@ -23,5 +23,5 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/chouhantravels_raj?srtk=MTU2MDc1Mmd4ZWJpdw==",
     linkedin: "https://www.linkedin.com/company/chouhantravels",
   },
-  url: "https://chouhantravels.com",
+  url: "https://www.chouhanroutes.in",
 };
