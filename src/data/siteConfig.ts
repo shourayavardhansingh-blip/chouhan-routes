@@ -1,0 +1,27 @@
+export const siteConfig = {
+  name: "Chouhan Travels",
+  legalName: "Chouhan Travels",
+  tagline: "Where Princely Dynasties Meet Effortless Sanctuary",
+  phone: "+91 9928222239",
+  phoneDisplay: "+91 99282 22239",
+  phoneTel: "+919928222239",
+  whatsapp: "+91 9928222239",
+  whatsappNumber: "919928222239",
+  whatsappLink: "https://wa.me/919928222239",
+  email: "ChouhanTravelsraj@gmail.com",
+  reservationsEmail: "ChouhanTravelsraj@gmail.com",
+  privacyEmail: "ChouhanTravelsraj@gmail.com",
+  address: {
+    headOffice: "Rajendra Nagar, Digadi, Jodhpur 342015, Rajasthan",
+    streetAddress: "Rajendra Nagar, Digadi",
+    addressLocality: "Jodhpur",
+    addressRegion: "Rajasthan",
+    postalCode: "342015",
+    addressCountry: "IN",
+  },
+  social: {
+    instagram: "https://www.instagram.com/chouhantravels_raj?srtk=MTU2MDc1Mmd4ZWJpdw==",
+    linkedin: "https://www.linkedin.com/company/chouhantravels",
+  },
+  url: "https://chouhantravels.com",
+};

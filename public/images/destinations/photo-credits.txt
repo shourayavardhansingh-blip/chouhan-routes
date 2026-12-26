@@ -1,0 +1,205 @@
+DESTINATION IMAGE CREDITS
+=========================
+
+Images are sourced from Wikimedia Commons. Each entry includes the
+photographer/author, licence, and original file page. Review the linked
+file page before publication; comply with the licence terms and indicate
+if you crop, resize, or otherwise modify an image.
+
+delhi.jpg
+  File: Tri colour India Gate.jpg
+  Description: The India Gate, a prominent landmark in New Delhi, comes alive in the evenings as the tricolor illuminates the monument. The sight of the Indian flag's colors, saffron, white, and green, adorning the arch is a powerful symbol of national pr
+  Author: Arjunfotografer
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Tri_colour_India_Gate.jpg
+
+agra.jpg
+  File: Taj Mahal at sunrise.jpg
+  Description: Taj Mahal at sunrise. - Taken with Nikon D3
+  Author: Gerard McGovern at flickr.com https://www.flickr.com/photos/inkiboo/5040364885
+  Credit: Transferred from en.wikipedia to Commons. Original uploader was Gerardm at en.wikipedia
+  Licence: CC BY 2.0
+  Licence URL: https://creativecommons.org/licenses/by/2.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Taj_Mahal_at_sunrise.jpg
+
+jaipur.jpg
+  File: Hawa Mahal in Jaipur India.jpg
+  Description: A view of the back of Hawa Mahal in Jaipur in Rajasthan in October 2023
+  Author: Wander-earth
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Hawa_Mahal_in_Jaipur_India.jpg
+
+amer.jpg
+  File: Amber Fort-Jaipur-India0010.JPG
+  Description: Amber Fort, Jaipur, India. It is also known as Amer Fort
+  Author: Diego Delso
+  Credit: Own work
+  Licence: CC BY-SA 3.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/3.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Amber_Fort-Jaipur-India0010.JPG
+
+samode.jpg
+  File: A view of Sheesh Mahal Suite, Samode Haveli, Jaipur.jpg
+  Description: My hotel in Jaipur district, Samode Haveli. Sheesh Mahal Suite.
+  Author: Richard Moross from London
+  Credit: Samode Haveli
+  Licence: CC BY 2.0
+  Licence URL: https://creativecommons.org/licenses/by/2.0
+  Original file page: https://commons.wikimedia.org/wiki/File:A_view_of_Sheesh_Mahal_Suite,_Samode_Haveli,_Jaipur.jpg
+
+mandawa.jpg
+  File: Castle Mandawa Ruins -Jhunjhunu District, Mandawa, Rajasthan -IMG 7407.jpg
+  Description: Ruins of Old Fort Mandawa. Now most part of it is converted into a Heritage Hotel but some areas still remains with the old charms and entry is restricted to only a few.
+  Author: Raj.baishya
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Castle_Mandawa_Ruins_-Jhunjhunu_District,_Mandawa,_Rajasthan_-IMG_7407.jpg
+
+nawalgarh.jpg
+  File: Nawalgarh temple.jpg
+  Description: Temple in Nawalgarh in Rajasthan , India
+  Author: Doris Antony , Berlin
+  Credit: photo taken by Doris Antony
+  Licence: CC BY-SA 3.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/3.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Nawalgarh_temple.jpg
+
+alwar.jpg
+  File: City of Alwar from bala quila.jpg
+  Description: The top view of Alwar city, taken from Bala quila (Alwar Fort). Alwar's City Palace and the Cenotaph of Musi Maharani are visible in the image (at the green pond).
+  Author: Ashish kalra
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:City_of_Alwar_from_bala_quila.jpg
+
+udaipur.jpg
+  File: Udaipur, India, Architecture of the Udaipur City Palace.jpg
+  Description: A fusion of the Rajasthani and Mughal architectural styles. Udaipur, Rajasthan, India.
+  Author: Vyacheslav Argenberg
+  Credit: Own work
+  Licence: CC BY 4.0
+  Licence URL: https://creativecommons.org/licenses/by/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Architecture_of_the_Udaipur_City_Palace.jpg
+
+kumbhalgarh.jpg
+  File: KUMBHALGARH RAJSTHAN.jpg
+  Description: This is a photo of ASI monument number
+  Author: Sailinghermit
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:KUMBHALGARH_RAJSTHAN.jpg
+
+ranakpur.jpg
+  File: Monkeys in Ranakpur, Rajasthan, India 2009-11-07.jpg
+  Description: monkeys in Ranakpur, Rajasthan, India
+  Author: strudelt
+  Credit: https://www.flickr.com/photos/strudelt/4134962363/
+  Licence: CC BY 2.0
+  Licence URL: https://creativecommons.org/licenses/by/2.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Monkeys_in_Ranakpur,_Rajasthan,_India_2009-11-07.jpg
+
+chittorgarh.jpg
+  File: Vijay Stambh Chittorgarh Fort 03.jpg
+  Description: The Vijay Stambh is an imposing victory monument located within Chittor Fort in Chittorgarh, Rajasthan, India. The tower was constructed by the Hindu Rajput king Rana Kumbha of Mewar in 1448 to commemorate his victory over the army of Malwa
+  Author: Deepank Ranka
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Vijay_Stambh_Chittorgarh_Fort_03.jpg
+
+bundi.jpg
+  File: Bundi-Garh Palace-20131016.jpg
+  Description: Garh Palace in Bundi, Rajasthan, Indiar.
+  Author: Daniel VILLAFRUELA
+  Credit: Own work
+  Licence: CC BY-SA 3.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/3.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Bundi-Garh_Palace-20131016.jpg
+
+jodhpur.jpg
+  File: Jodhpur, India, Mehrangarh Fort, Palace 2.jpg
+  Description: Guards in traditional costumes and turbans in the inner palace of Mehrangarh Fort. Intricate carvings and expansive courtyards. Jodhpur, Rajasthan, India.
+  Author: Vyacheslav Argenberg
+  Credit: Own work
+  Licence: CC BY 4.0
+  Licence URL: https://creativecommons.org/licenses/by/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Jodhpur,_India,_Mehrangarh_Fort,_Palace_2.jpg
+
+jaisalmer.jpg
+  File: Patwon Ki Haveli - 26140771308.jpg
+  Description: View from Jaisalmer Fort to the Patwon ki Haveli complex in Jaisalmer, Rajasthan, India
+  Author: Ashwin Kumar
+  Credit: https://www.flickr.com/photos/ashwinkumar/26140771308/
+  Licence: CC BY-SA 2.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/2.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Patwon_Ki_Haveli_-_26140771308.jpg
+
+bikaner.jpg
+  File: Bikaner-Junagarh-61-2018-gje.jpg
+  Description: Junagarh Fort in Bikaner in India
+  Author: Gerd Eichmann
+  Credit: Own work
+  Licence: CC BY 4.0
+  Licence URL: https://creativecommons.org/licenses/by/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Bikaner-Junagarh-61-2018-gje.jpg
+
+ranthambore.jpg
+  File: Ranthambore Fort with local Ladies..JPG
+  Description: This is a photo of ASI monument number
+  Author: Abhinavmnnit
+  Credit: Own work
+  Licence: CC BY-SA 3.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/3.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Ranthambore_Fort_with_local_Ladies..JPG
+
+jawai.jpg
+  File: Indian leopard in Jawai Bandh April 2025 by Tisha Mukherjee 08.jpg
+  Description: Indian leopard ( Panthera pardus fusca , Felidae , Carnivora ) in Jawai Bandh , Rajasthan, India.
+  Author: Tisha Mukherjee
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Indian_leopard_in_Jawai_Bandh_April_2025_by_Tisha_Mukherjee_08.jpg
+
+bharatpur.jpg
+  File: Golden Jackal at Keoladeo national park, Rajasthan, India.jpg
+  Description: Golden Jackal at Keoladeo national park, Rajasthan, India.
+  Author: Rohit Sharma
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Golden_Jackal_at_Keoladeo_national_park,_Rajasthan,_India.jpg
+
+mount-abu.jpg
+  File: Nakki Lake, Mount Abu, Rajasthan, 610.jpg
+  Description: Nakki Lake, Mount Abu, Rajasthan
+  Author: Sanyam Bahga
+  Credit: Own work
+  Licence: CC BY-SA 3.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/3.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Nakki_Lake,_Mount_Abu,_Rajasthan,_610.jpg
+
+pushkar.jpg
+  File: Pushkar, India, Pushkar Lake, Ghats.jpg
+  Description: Pushkar Lake is a sacred lake in India and finds mention as early as the 4th century BC in Hindu epics Ramayana and Mahabharata and in Puranic scriptures. Pushkar Lake is surrounded by bathing ghats (steps leading to the lake), where pilgri
+  Author: Vyacheslav Argenberg
+  Credit: Own work
+  Licence: CC BY 4.0
+  Licence URL: https://creativecommons.org/licenses/by/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake,_Ghats.jpg
+
+sambhar.jpg
+  File: Ride to sunset at Sambhar Salt Lake.jpg
+  Description: Ride ends at dried up Sambhar salt lake in Rajasthan , India. Absolute beauty in absolute silence. A ride to remember.
+  Author: Abhishek.cty
+  Credit: Own work
+  Licence: CC BY-SA 4.0
+  Licence URL: https://creativecommons.org/licenses/by-sa/4.0
+  Original file page: https://commons.wikimedia.org/wiki/File:Ride_to_sunset_at_Sambhar_Salt_Lake.jpg
